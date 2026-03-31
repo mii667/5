@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>彼が「突然冷めた」原因チェックシート</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --red: #d32f2f;
+      --red-light: #ef5350;
+      --red-pale: #ffebee;
+      --orange: #ff6f00;
+      --pink: #e91e8c;
+      --pink-light: #f48fb1;
+      --pink-pale: #fce4ec;
+      --dark: #1a0505;
+      --green: #2e7d32;
+      --green-pale: #e8f5e9;
+    }
+
+    body {
+      font-family: 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif;
+      background: #fff5f5;
+      color: #2d2d2d;
+      min-height: 100vh;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      background: linear-gradient(160deg, #1a0505 0%, #2d0a0a 60%, #1a0505 100%);
+      padding: 48px 24px 44px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -1px; left: 0; right: 0;
+      height: 28px;
+      background: #fff5f5;
+      border-radius: 28px 28px 0 0;
+    }
+
+    .hero-glow {
+      position: absolute;
+      top: 0; left: 50%;
+      transform: translateX(-50%);
+      width: 340px; height: 220px;
+      background: radial-gradient(ellipse, rgba(239,83,80,0.2) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-sos {
+      display: inline-block;
+      background: var(--red);
+      color: white;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 3px;
+      padding: 5px 18px;
+      border-radius: 4px;
+      margin-bottom: 20px;
+      animation: blink 1.5s infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.6; }
+    }
+
+    .hero h1 {
+      font-size: 13px;
+      font-weight: 700;
+      color: #ef9a9a;
+      letter-spacing: 2px;
+      margin-bottom: 12px;
+    }
+
+    .hero h2 {
+      font-size: 26px;
+      font-weight: 900;
+      color: white;
+      line-height: 1.5;
+      margin-bottom: 18px;
+    }
+
+    .hero h2 em {
+      color: #ef5350;
+      font-style: normal;
+    }
+
+    .hero-sub {
+      font-size: 13px;
+      color: #999;
+      line-height: 1.9;
+    }
+
+    /* ===== PAGE ===== */
+    .page {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 0 16px 60px;
+    }
+
+    /* ===== INTRO ===== */
+    .intro-card {
+      background: white;
+      border-radius: 18px;
+      padding: 22px;
+      margin: 22px 0 24px;
+      box-shadow: 0 2px 16px rgba(211,47,47,0.08);
+      border-top: 4px solid var(--red-light);
+    }
+
+    .intro-card p {
+      font-size: 13px;
+      color: #666;
+      line-height: 2;
+    }
+
+    .hl-red { color: var(--red); font-weight: 700; }
+    .hl-pink { color: var(--pink); font-weight: 700; }
+
+    /* ===== HOW TO ===== */
+    .howto {
+      background: #fff9c4;
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin-bottom: 24px;
+      border-left: 4px solid #f9a825;
+    }
+
+    .howto-title {
+      font-size: 11px;
+      font-weight: 900;
+      color: #e65100;
+      letter-spacing: 1.5px;
+      margin-bottom: 8px;
+    }
+
+    .howto p {
+      font-size: 12px;
+      color: #555;
+      line-height: 1.9;
+    }
+
+    /* ===== カウンター ===== */
+    .counter-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: white;
+      border-radius: 0 0 16px 16px;
+      padding: 12px 20px;
+      box-shadow: 0 4px 20px rgba(211,47,47,0.12);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .counter-num {
+      font-size: 30px;
+      font-weight: 900;
+      color: var(--red);
+      min-width: 52px;
+      text-align: center;
+      line-height: 1;
+    }
+
+    .counter-num span { font-size: 12px; color: #bbb; font-weight: 400; display: block; }
+
+    .counter-right { flex: 1; }
+
+    .counter-label { font-size: 11px; color: #999; margin-bottom: 5px; }
+
+    .counter-bg {
+      height: 10px;
+      background: #fce4ec;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .counter-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #ef5350, #d32f2f);
+      border-radius: 10px;
+      width: 0%;
+      transition: width 0.4s ease;
+    }
+
+    /* ===== カテゴリー ===== */
+    .cat-section {
+      margin-bottom: 20px;
+    }
+
+    .cat-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 18px;
+      border-radius: 14px 14px 0 0;
+      color: white;
+    }
+
+    .cat-header.c1 { background: linear-gradient(135deg, #b71c1c, #d32f2f); }
+    .cat-header.c2 { background: linear-gradient(135deg, #e65100, #f57c00); }
+    .cat-header.c3 { background: linear-gradient(135deg, #6a1b9a, #8e24aa); }
+    .cat-header.c4 { background: linear-gradient(135deg, #1565c0, #1976d2); }
+
+    .cat-icon { font-size: 20px; }
+    .cat-name { font-size: 13px; font-weight: 900; }
+    .cat-count {
+      margin-left: auto;
+      font-size: 11px;
+      background: rgba(255,255,255,0.2);
+      padding: 2px 10px;
+      border-radius: 10px;
+    }
+
+    .cat-items {
+      background: white;
+      border-radius: 0 0 14px 14px;
+      overflow: hidden;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+    }
+
+    /* ===== チェックアイテム ===== */
+    .chk-item {
+      display: flex;
+      align-items: flex-start;
+      padding: 15px 18px;
+      border-bottom: 1px solid #fff0f0;
+      cursor: pointer;
+      transition: background 0.2s;
+      gap: 14px;
+    }
+
+    .chk-item:last-child { border-bottom: none; }
+    .chk-item:hover { background: #fff5f5; }
+    .chk-item.checked { background: linear-gradient(135deg, #ffebee, #fff5f5); }
+
+    .chk-box {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      border: 2px solid #ef9a9a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+      transition: all 0.2s;
+      background: white;
+    }
+
+    .chk-item.checked .chk-box {
+      background: linear-gradient(135deg, #ef5350, #d32f2f);
+      border-color: #d32f2f;
+    }
+
+    .chk-mark {
+      color: white;
+      font-size: 14px;
+      font-weight: 900;
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+
+    .chk-item.checked .chk-mark { opacity: 1; }
+
+    .chk-content { flex: 1; }
+
+    .chk-num {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-bottom: 3px;
+    }
+
+    .c1 .chk-num { color: #d32f2f; }
+    .c2 .chk-num { color: #e65100; }
+    .c3 .chk-num { color: #6a1b9a; }
+    .c4 .chk-num { color: #1565c0; }
+
+    .chk-text {
+      font-size: 14px;
+      font-weight: 600;
+      color: #333;
+      line-height: 1.6;
+      transition: all 0.2s;
+    }
+
+    .chk-item.checked .chk-text { color: #aaa; }
+
+    .chk-why {
+      font-size: 11px;
+      color: #ef5350;
+      line-height: 1.6;
+      margin-top: 4px;
+      display: none;
+    }
+
+    .chk-item.checked .chk-why { display: block; }
+
+    /* ===== 診断ボタン ===== */
+    .diagnose-btn {
+      display: block;
+      width: 100%;
+      padding: 18px;
+      background: linear-gradient(135deg, #d32f2f, #b71c1c);
+      color: white;
+      border: none;
+      border-radius: 50px;
+      font-size: 16px;
+      font-weight: 900;
+      cursor: pointer;
+      margin: 24px 0;
+      box-shadow: 0 6px 22px rgba(211,47,47,0.35);
+      transition: all 0.3s;
+      letter-spacing: 0.5px;
+    }
+
+    .diagnose-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(211,47,47,0.4);
+    }
+
+    /* ===== 診断結果 ===== */
+    .result-area {
+      display: none;
+      animation: fadeUp 0.5s ease;
+    }
+
+    .result-area.show { display: block; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* 安心メッセージ */
+    .calm-box {
+      background: linear-gradient(135deg, #e8f5e9, #f1f8e9);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 20px;
+      border-left: 4px solid #43a047;
+      text-align: center;
+    }
+
+    .calm-emoji { font-size: 36px; margin-bottom: 10px; display: block; }
+
+    .calm-text {
+      font-size: 14px;
+      font-weight: 700;
+      color: #2e7d32;
+      line-height: 1.8;
+    }
+
+    /* 原因カード */
+    .cause-card {
+      background: white;
+      border-radius: 18px;
+      margin-bottom: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.08);
+    }
+
+    .cause-header {
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .cause-header.type-a { background: linear-gradient(135deg, #ffebee, #ffcdd2); }
+    .cause-header.type-b { background: linear-gradient(135deg, #fff3e0, #ffe0b2); }
+    .cause-header.type-c { background: linear-gradient(135deg, #f3e5f5, #e1bee7); }
+    .cause-header.type-d { background: linear-gradient(135deg, #e3f2fd, #bbdefb); }
+
+    .cause-rank {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      color: white;
+      font-size: 16px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .type-a .cause-rank { background: linear-gradient(135deg, #ef5350, #d32f2f); }
+    .type-b .cause-rank { background: linear-gradient(135deg, #ff7043, #e64a19); }
+    .type-c .cause-rank { background: linear-gradient(135deg, #ab47bc, #7b1fa2); }
+    .type-d .cause-rank { background: linear-gradient(135deg, #42a5f5, #1565c0); }
+
+    .cause-title-wrap { flex: 1; }
+
+    .cause-probability {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-bottom: 4px;
+    }
+
+    .type-a .cause-probability { color: #d32f2f; }
+    .type-b .cause-probability { color: #e64a19; }
+    .type-c .cause-probability { color: #7b1fa2; }
+    .type-d .cause-probability { color: #1565c0; }
+
+    .cause-name {
+      font-size: 16px;
+      font-weight: 900;
+      color: #1a1a1a;
+      line-height: 1.4;
+    }
+
+    .cause-body {
+      padding: 20px;
+    }
+
+    .cause-what {
+      background: #fafafa;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .cause-what-label {
+      font-size: 10px;
+      font-weight: 700;
+      color: #999;
+      letter-spacing: 1.5px;
+      margin-bottom: 8px;
+    }
+
+    .cause-what-text {
+      font-size: 13px;
+      color: #555;
+      line-height: 1.9;
+    }
+
+    /* 修復アクション */
+    .repair-wrap {
+      background: linear-gradient(135deg, #e8f5e9, #f1f8e9);
+      border-radius: 12px;
+      padding: 16px;
+      border-left: 4px solid #43a047;
+    }
+
+    .repair-label {
+      font-size: 10px;
+      font-weight: 900;
+      color: #2e7d32;
+      letter-spacing: 1.5px;
+      margin-bottom: 12px;
+    }
+
+    .repair-item {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      margin-bottom: 10px;
+    }
+
+    .repair-item:last-child { margin-bottom: 0; }
+
+    .repair-step {
+      background: #43a047;
+      color: white;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      font-size: 11px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .repair-text {
+      font-size: 13px;
+      font-weight: 600;
+      color: #2d2d2d;
+      line-height: 1.7;
+      flex: 1;
+    }
+
+    /* NG行動 */
+    .ng-box {
+      background: #ffebee;
+      border-radius: 12px;
+      padding: 14px;
+      margin-top: 12px;
+      border-left: 4px solid #ef5350;
+    }
+
+    .ng-label {
+      font-size: 10px;
+      font-weight: 900;
+      color: #c62828;
+      letter-spacing: 1.5px;
+      margin-bottom: 8px;
+    }
+
+    .ng-item {
+      font-size: 12px;
+      color: #555;
+      line-height: 1.8;
+      padding: 3px 0;
+    }
+
+    .ng-item::before { content: '✗ '; color: #ef5350; font-weight: 700; }
+
+    /* 件数0のとき */
+    .no-check-result {
+      background: white;
+      border-radius: 18px;
+      padding: 30px 24px;
+      text-align: center;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.08);
+    }
+
+    .no-check-result p {
+      font-size: 14px;
+      color: #666;
+      line-height: 1.9;
+    }
+
+    /* リセット */
+    .reset-btn {
+      display: block;
+      width: 100%;
+      padding: 14px;
+      background: white;
+      border: 2px solid #ef9a9a;
+      color: #d32f2f;
+      font-size: 14px;
+      font-weight: 700;
+      border-radius: 50px;
+      cursor: pointer;
+      margin-top: 16px;
+      transition: all 0.2s;
+    }
+
+    .reset-btn:hover { background: #fff5f5; }
+
+    /* まとめ */
+    .bottom-msg {
+      background: linear-gradient(135deg, #1a0505, #2d0a0a);
+      border-radius: 18px;
+      padding: 26px 22px;
+      text-align: center;
+      margin-top: 24px;
+    }
+
+    .bottom-msg h3 {
+      font-size: 16px;
+      font-weight: 900;
+      color: white;
+      line-height: 1.7;
+      margin-bottom: 14px;
+    }
+
+    .bottom-msg h3 em { color: #ef9a9a; font-style: normal; }
+
+    .bottom-msg p {
+      font-size: 12px;
+      color: #888;
+      line-height: 2;
+    }
+
+    .footer-copy {
+      font-size: 11px;
+      color: #555;
+      margin-top: 18px;
+      text-align: center;
+      padding-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-sos">🚨 緊急診断ツール</div>
+  <h1>「あれ、最近おかしい…？」と感じたら</h1>
+  <h2>彼が<em>「突然冷めた」</em>原因<br>チェックシート</h2>
+  <p class="hero-sub">20項目をチェックするだけで<br>原因と今すぐできる修復アクションがわかります。</p>
+</div>
+
+<div class="page">
+
+  <!-- イントロ -->
+  <div class="intro-card">
+    <p>
+      「<span class="hl-red">急に返信が遅くなった</span>」<br>
+      「<span class="hl-red">なんかそっけない…</span>」<br>
+      「<span class="hl-red">前と雰囲気が違う気がする</span>」<br><br>
+      そのサインに気づいたとき、<span class="hl-pink">間違った対処をすると一気に関係が悪化</span>します。<br><br>
+      まず「なぜ冷めたのか」の原因を正確に特定することが最初の一歩。
+      当てはまる項目にチェックを入れていくだけで、
+      <strong>原因と今すぐできる修復アクション</strong>が出てきます。
+    </p>
+  </div>
+
+  <div class="howto">
+    <div class="howto-title">📋 使い方</div>
+    <p>「最近こんなことがあった」と当てはまる項目にチェックを入れてください。<br>全部チェックし終わったら「診断する」ボタンを押してください。</p>
+  </div>
+
+  <!-- カウンター -->
+  <div class="counter-bar">
+    <div class="counter-num">
+      <span id="cnt">0</span>
+      <span>/ 20</span>
+    </div>
+    <div class="counter-right">
+      <div class="counter-label">チェック済み項目数</div>
+      <div class="counter-bg">
+        <div class="counter-fill" id="cnt-bar"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="checklist-wrap"></div>
+
+  <button class="diagnose-btn" onclick="diagnose()">🔍 原因を診断する</button>
+
+  <div class="result-area" id="result-area"></div>
+
+  <div class="bottom-msg">
+    <h3>「冷めた」は<em>終わりじゃない。</em><br>原因がわかれば、動き方がわかる。</h3>
+    <p>
+      大切なのは、焦って間違った行動をしないこと。<br>
+      原因を正確に見極めて、正しいアクションだけを取る。<br>
+      それだけで、多くの場合は関係が戻ってきます。
+    </p>
+  </div>
+
+  <p class="footer-copy">© みい モテ育成 ｜ 無断転載禁止</p>
+
+</div>
+
+<script>
+const categories = [
+  {
+    key: "A",
+    icon: "😬",
+    name: "あなたの行動が原因かも系",
+    color: "c1",
+    items: [
+      { text: "最近、自分から連絡する回数が増えていた", why: "「追いかけすぎ」のサインを無意識に出していた可能性があります。" },
+      { text: "返信が来ないのに追いLINEを送ったことがある", why: "追撃LINEは彼にプレッシャーと「逃げたい」気持ちを与えます。" },
+      { text: "「なんで返信くれないの？」と責める口調になったことがある", why: "責める言葉は彼を防衛モードにさせ、さらに距離を置かせます。" },
+      { text: "「好きって言って」「もっと会いたい」など、要求を先に伝えた", why: "義務感で動く関係になると、自発的な気持ちが薄れていきます。" },
+      { text: "毎回ほぼ即返し（数分以内）をしていた", why: "「いつでもそこにいる存在」になると、彼が追う必要を感じなくなります。" },
+    ]
+  },
+  {
+    key: "B",
+    icon: "😓",
+    name: "彼の外部ストレスが原因かも系",
+    color: "c2",
+    items: [
+      { text: "仕事・学校で忙しい時期に入った様子がある（残業増・試験前など）", why: "忙しいとき男性は連絡頻度が自然に落ちます。あなたへの気持ちとは無関係の場合が多い。" },
+      { text: "最近、体調が悪そうだった・疲れていると言っていた", why: "体調不良時は誰に対しても連絡が減ります。心配しすぎず、そっとしておくことが正解。" },
+      { text: "家族や友人関係でトラブルがありそうな様子だった", why: "プライベートな問題を一人で抱えているとき、男性は「話しかけないでほしい」モードになります。" },
+      { text: "大きなプロジェクト・締め切り・試験が近い", why: "集中モードに入ると、恋愛の優先順位が一時的に落ちます。これは自然なこと。" },
+      { text: "SNSの更新は続いているのに、LINEの返信だけ遅い", why: "これは外部ストレスよりも「LINEを後回しにしている」サイン。あなたへの気持ちの問題ではなく対処方法の問題かも。" },
+    ]
+  },
+  {
+    key: "C",
+    icon: "💨",
+    name: "関係のバランスが崩れた系",
+    color: "c3",
+    items: [
+      { text: "デートの頻度が急に増えた（週1以上になった）", why: "会いすぎると「貴重感」が薄れ、彼の「また会いたい」という気持ちが育ちにくくなります。" },
+      { text: "「私たちって何？」「将来どう思ってる？」という話をした", why: "関係を確認する会話は、男性にプレッシャーを与え「重い」と感じさせることがあります。" },
+      { text: "彼の予定や行動について口を出したことがある", why: "「管理されている」という感覚は、男性の「自由でいたい」本能を刺激します。" },
+      { text: "自分の不安や嫉妬心を彼に見せてしまったことがある", why: "感情的な不安を繰り返し見せると「この子は不安定だ」という印象がつきます。" },
+      { text: "嫉妬を煽ろうと、わざと他の男性の話を出した", why: "狙いすぎた嫉妬作戦は逆効果になりやすく「面倒な子」と思われることも。" },
+    ]
+  },
+  {
+    key: "D",
+    icon: "💭",
+    name: "彼の気持ちの変化サイン系",
+    color: "c4",
+    items: [
+      { text: "最後のデートや会話で、なんとなく気まずい空気があった", why: "何かを感じ取って引いている可能性。具体的な出来事を振り返ることが重要。" },
+      { text: "返信のテンションが以前より明らかに下がっている（スタンプのみ・一言のみが続く）", why: "コミュニケーションへの意欲が落ちているサイン。放置か積極的リセットか判断が必要。" },
+      { text: "デートの誘いに対して曖昧な返事や断りが2回以上続いた", why: "1回は外部要因でも、2回以上続く場合は優先順位が変化している可能性があります。" },
+      { text: "彼が「なんか最近疲れた」「頭がいっぱい」とつぶやいていた", why: "恋愛に使えるエネルギーが低下している状態。感情的な要求は特に逆効果。" },
+      { text: "以前は既読後すぐ返ってきたのに、今は既読後に数時間〜1日たつようになった", why: "明確な行動変化。原因が自分にあるのか外部にあるのかの切り分けが必要。" },
+    ]
+  }
+];
+
+const checked = {};
+let catCounts = { A: 0, B: 0, C: 0, D: 0 };
+
+function render() {
+  const wrap = document.getElementById('checklist-wrap');
+  let globalN = 0;
+
+  categories.forEach(cat => {
+    const section = document.createElement('div');
+    section.className = 'cat-section';
+
+    const header = document.createElement('div');
+    header.className = `cat-header ${cat.color}`;
+    header.id = `header-${cat.key}`;
+    header.innerHTML = `
+      <span class="cat-icon">${cat.icon}</span>
+      <span class="cat-name">${cat.name}</span>
+      <span class="cat-count" id="count-${cat.key}">0 / ${cat.items.length}</span>
+    `;
+    section.appendChild(header);
+
+    const items = document.createElement('div');
+    items.className = `cat-items ${cat.color}`;
+
+    cat.items.forEach((item, i) => {
+      globalN++;
+      const id = `${cat.key}-${i}`;
+      checked[id] = false;
+
+      const div = document.createElement('div');
+      div.className = 'chk-item';
+      div.id = `item-${id}`;
+      div.onclick = () => toggle(id, cat.key);
+      div.innerHTML = `
+        <div class="chk-box"><span class="chk-mark">✓</span></div>
+        <div class="chk-content">
+          <div class="chk-num">No.${String(globalN).padStart(2,'0')}</div>
+          <div class="chk-text">${item.text}</div>
+          <div class="chk-why">⚠ ${item.why}</div>
+        </div>
+      `;
+      items.appendChild(div);
+    });
+
+    section.appendChild(items);
+    wrap.appendChild(section);
+  });
+}
+
+function toggle(id, key) {
+  checked[id] = !checked[id];
+  document.getElementById(`item-${id}`).classList.toggle('checked', checked[id]);
+  catCounts[key] = categories.find(c => c.key === key).items.filter((_, i) => checked[`${key}-${i}`]).length;
+  document.getElementById(`count-${key}`).textContent = `${catCounts[key]} / ${categories.find(c=>c.key===key).items.length}`;
+  const total = Object.values(checked).filter(Boolean).length;
+  document.getElementById('cnt').textContent = total;
+  document.getElementById('cnt-bar').style.width = (total / 20 * 100) + '%';
+}
+
+const causeData = {
+  A: {
+    type: 'type-a',
+    name: '「追いかけすぎ」が原因の可能性が高い',
+    prob: '⚡ 最も多い原因パターン',
+    what: `あなたの行動（追撃LINE・即返し・要求・口出しなど）が、彼の「逃げたい」「プレッシャーを感じる」気持ちを引き起こしている状態です。悪意は全くないのに、好きだからこそやってしまうパターンです。ただし、これは最も修復しやすい原因でもあります。`,
+    repair: [
+      '今すぐ連絡をピタッと止める（3〜5日間は自分からゼロに）',
+      '彼から連絡が来ても、返信を1〜2時間後にする習慣をつける',
+      '「ごめんね」と謝らない（謝ると重さが増す）',
+      '自分の生活を充実させて、彼以外のことで頭を使う',
+      '彼からLINEが来たら「明るく・短く・余韻を残して」返す',
+    ],
+    ng: [
+      '「最近冷たくない？」と問い詰める',
+      '謝りのLINEを送る',
+      '「私何かした？」と確認する',
+      '既読を何度も確認する',
+    ]
+  },
+  B: {
+    type: 'type-b',
+    name: '彼の外部ストレスが原因の可能性が高い',
+    prob: '😮‍💨 あなたは悪くないパターン',
+    what: `彼の仕事・学校・家族など、あなたとは無関係の外部要因で余裕がなくなっている状態です。男性は追い詰められると「一人の時間」「連絡を減らす」という行動に出やすい。これはあなたへの気持ちが変わったサインではなく、ただ「今はキャパオーバー」なだけです。`,
+    repair: [
+      '何もしない・放置が最強の選択肢',
+      '「落ち着いたら連絡して〜」の一言だけ送って引く',
+      '彼の状況を理解していることを短く伝えるだけでOK',
+      '自分の生活・友達・趣味に集中して待つ',
+      '彼から連絡が来たら責めずに普通に話す',
+    ],
+    ng: [
+      '「大丈夫？」を何度も送る（プレッシャーになる）',
+      '忙しいのに会おうと誘う',
+      '「私のことどう思ってる？」と関係確認をする',
+      'SNSへのリアクションを増やしすぎる',
+    ]
+  },
+  C: {
+    type: 'type-c',
+    name: '関係のプレッシャーが原因の可能性が高い',
+    prob: '💨 バランスが崩れたパターン',
+    what: `デートの頻度・関係確認・感情の見せすぎなど、何らかのプレッシャーを感じさせてしまった可能性があります。男性は「管理されている」「重い」という感覚が出てくると、本能的に距離を置こうとします。関係を深めようとした行動が、逆効果になっているケースです。`,
+    repair: [
+      '今後2週間は「関係の話」を一切しない',
+      '楽しい・軽い話題だけに戻す（グルメ・テレビ・面白いこと）',
+      'デートの頻度を以前より少し減らす',
+      '彼の行動に口を出さない期間を作る',
+      '自分の予定を入れて、彼中心の生活を意識的に変える',
+    ],
+    ng: [
+      '「最近おかしくない？」と問い詰める',
+      '「もっと会いたい」と訴える',
+      '将来や関係の話を続ける',
+      '感情的な不安を見せる',
+    ]
+  },
+  D: {
+    type: 'type-d',
+    name: '彼の気持ちに変化が起きているサインかも',
+    prob: '🔵 冷静な見極めが必要なパターン',
+    what: `彼の行動に明確な変化が出ています。原因はいくつか考えられますが、「自分の行動が原因ではないか」を先に振り返ることが大切です。感情的に動くと状況が悪化するので、まず冷静に距離を置いてみて、彼の反応を観察することが最善策です。`,
+    repair: [
+      '1週間、自分からの連絡を完全にゼロにする',
+      'その間、自分の生活を楽しむ（外出・友達・趣味）',
+      'SNSに楽しそうな近況を自然に投稿する',
+      '1週間後に彼から連絡があれば普通に返す',
+      '1週間後も何もなければ、明るい話題で一言だけ送る',
+    ],
+    ng: [
+      '毎日「既読したかな」と確認する',
+      '「私のことまだ好き？」と聞く',
+      '感情的なLINEを送る',
+      '彼のSNSに過剰反応する',
+      '友達に相談して余計な情報を入れる',
+    ]
+  }
+};
+
+function diagnose() {
+  const area = document.getElementById('result-area');
+  const total = Object.values(checked).filter(Boolean).length;
+
+  if (total === 0) {
+    area.innerHTML = `
+      <div class="no-check-result">
+        <span style="font-size:36px;display:block;margin-bottom:12px;">🤔</span>
+        <p>まだ何もチェックされていません。<br>当てはまる項目にチェックを入れてから<br>もう一度診断してみてください。</p>
+      </div>`;
+    area.classList.add('show');
+    area.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    return;
+  }
+
+  // スコアでランキング
+  const scores = Object.entries(catCounts)
+    .map(([k, v]) => ({ key: k, score: v }))
+    .filter(e => e.score > 0)
+    .sort((a, b) => b.score - a.score);
+
+  let html = `
+    <div class="calm-box">
+      <span class="calm-emoji">🫂</span>
+      <div class="calm-text">
+        まず深呼吸して。<br>
+        原因がわかれば、正しい対処ができます。<br>
+        チェック数：<strong>${total}項目</strong> ／ 考えられる原因を整理しました。
+      </div>
+    </div>
+  `;
+
+  scores.forEach((s, rank) => {
+    const d = causeData[s.key];
+    html += `
+      <div class="cause-card">
+        <div class="cause-header ${d.type}">
+          <div class="cause-rank">${rank + 1}</div>
+          <div class="cause-title-wrap">
+            <div class="cause-probability">${d.prob}（${s.score}項目該当）</div>
+            <div class="cause-name">${d.name}</div>
+          </div>
+        </div>
+        <div class="cause-body">
+          <div class="cause-what">
+            <div class="cause-what-label">📌 何が起きているか</div>
+            <div class="cause-what-text">${d.what}</div>
+          </div>
+          <div class="repair-wrap">
+            <div class="repair-label">✅ 今すぐできる修復アクション</div>
+            ${d.repair.map((r, i) => `
+              <div class="repair-item">
+                <div class="repair-step">${i + 1}</div>
+                <div class="repair-text">${r}</div>
+              </div>
+            `).join('')}
+          </div>
+          <div class="ng-box">
+            <div class="ng-label">🚫 絶対にやってはいけないこと</div>
+            ${d.ng.map(n => `<div class="ng-item">${n}</div>`).join('')}
+          </div>
+        </div>
+      </div>
+    `;
+  });
+
+  html += `<button class="reset-btn" onclick="resetAll()">🔄 もう一度診断する</button>`;
+
+  area.innerHTML = html;
+  area.classList.add('show');
+  area.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function resetAll() {
+  Object.keys(checked).forEach(id => {
+    checked[id] = false;
+    document.getElementById(`item-${id}`).classList.remove('checked');
+  });
+  Object.keys(catCounts).forEach(k => {
+    catCounts[k] = 0;
+    const el = document.getElementById(`count-${k}`);
+    if (el) {
+      const cat = categories.find(c => c.key === k);
+      el.textContent = `0 / ${cat.items.length}`;
+    }
+  });
+  document.getElementById('cnt').textContent = '0';
+  document.getElementById('cnt-bar').style.width = '0%';
+  document.getElementById('result-area').classList.remove('show');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+render();
+</script>
+</body>
+</html>
